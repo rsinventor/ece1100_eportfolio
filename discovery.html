@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Discovery Project | Raunak Singh</title>
-  <meta name="description" content="Raunak Singh's ECE 1100 Discovery Project: the problem, the process, and the outcome.">
+  <title>Discovery Project: ReFound | Raunak Singh</title>
+  <meta name="description" content="Raunak Singh's ECE 1100 Discovery Project: ReFound, a smart lost-and-found that uses an AI camera and Arduino IoT Cloud.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/layout.css">
@@ -18,53 +18,138 @@
 
     <main id="main">
 
-      <!--
-        DISCOVERY PROJECT FEATURE: finish before the Discovery Project Showcase.
-        Requirements: at least 400 words across the sections below, plus at least
-        one photo or video YOU took of the project (save it in assets/img/).
-        Suggested lengths: Problem ~100 words, Process ~150, Outcome ~100,
-        Reflection ~75. Also update the card on projects.html.
-      -->
-
       <section class="section">
         <div class="split split--wide-left" style="align-items: start;">
           <div>
             <span class="ref"><a href="projects.html">Projects</a> / Sheet 4 · Discovery project</span>
-            <h1>Discovery Project</h1>
+            <h1>ReFound: a smart lost-and-found</h1>
             <p class="lede">
-              For my ECE 1100 Discovery Project I'm building an open-source security
-              camera: a small ESP32-based device that detects when a person is in view,
-              sends me a notification, and saves the footage to an SD card. I'm still
-              building it. The full feature, with photos and results, will be posted
-              here before the Discovery Project Showcase.
+              For my ECE 1100 Discovery Project I built ReFound, a lost-and-found box
+              for schools. An AI camera recognizes each item that gets turned in, and the
+              box logs it to the cloud so students can check online whether their things
+              have been found.
             </p>
           </div>
           <div class="spec">
             <div class="spec-title">Project spec</div>
             <dl>
-              <dt>Project</dt><dd>Open-source security camera</dd>
-              <dt>Parts</dt><dd>ESP32, camera, battery, SD card</dd>
-              <dt>Where</dt><dd>The Hive, Georgia Tech</dd>
+              <dt>Project</dt><dd>ReFound</dd>
+              <dt>Parts</dt><dd>HuskyLens AI camera, Arduino, DFRobot components</dd>
+              <dt>Software</dt><dd>Arduino IDE, Arduino IoT Cloud</dd>
               <dt>Course</dt><dd>ECE 1100, Fall 2026</dd>
-              <dt>Status</dt><dd>In progress</dd>
-              <dt>Showcase</dt><dd>End of semester</dd>
+              <dt>Status</dt><dd>Working prototype</dd>
             </dl>
           </div>
         </div>
       </section>
 
       <section class="section">
+        <figure class="fig" style="max-width: 760px;">
+          <!-- Swap in a photo you took yourself, e.g. assets/img/refound.jpg -->
+          <img src="https://hackster.imgix.net/uploads/attachments/1602003/_FVjPeyxncP.blob?auto=compress%2Cformat&w=1200&h=900&fit=min"
+               alt="The ReFound lost-and-found device with its HuskyLens camera">
+          <figcaption>The ReFound prototype. The HuskyLens camera faces the drop-off area.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section">
         <div class="prose">
-          <span class="ref">Outline</span>
-          <h2>What this page will cover</h2>
+          <span class="ref">01 · The idea</span>
+          <h2>The problem</h2>
           <p>
-            I'll start with the question I set out to explore and why I picked it. Then
-            I'll go through my research, design choices, and prototypes, including the
-            ones that didn't work, and show what I ended up with, with photos and data.
-            The last part covers what I learned and what I want to try next.
+            Every school has a lost-and-found bin, and most of what goes into it never
+            comes back out. The bin is usually in an office that students rarely visit,
+            and nobody keeps a record of what's inside. To find a missing jacket or water
+            bottle, you have to show up in person and dig through a pile, so most
+            students give up and the items get donated or thrown away at the end of the
+            year.
+          </p>
+          <p>
+            My pitch was to make the bin itself do the bookkeeping. If a camera could
+            recognize items as they were dropped off and post them to a list students
+            can check from their phones, getting something back would take a few seconds
+            instead of a trip to the office. I picked this idea because it mixes the
+            two things I wanted to learn more about this semester: embedded hardware
+            and machine learning running on a small device.
+          </p>
+
+          <span class="ref">02 · Progress</span>
+          <h2>The process</h2>
+          <p>
+            I started with the vision piece. The HuskyLens is a small AI camera with
+            object recognition built in. You teach it an object by pointing the camera
+            at it and pressing a button. I trained it on common lost items and tested
+            how reliably it told them apart from different angles and distances.
+          </p>
+          <p>
+            Next I connected the HuskyLens to an Arduino over a serial link and wrote
+            firmware that reads the ID of each recognized object, matches it to an item
+            name, and timestamps the event. I avoided logging the same item over and over
+            by only recording a new event when the detected object changed.
+          </p>
+          <p>
+            Last, I connected the Arduino to Arduino IoT Cloud. Each recognized item
+            updates a cloud variable, and a dashboard shows the current inventory, so
+            anyone with the link can see what's in the bin without opening it. I then
+            mounted everything in an enclosure so the camera has a fixed view of the
+            drop-off area.
+          </p>
+
+          <span class="ref">03 · Successes &amp; failures</span>
+          <h2>What worked and what didn't</h2>
+          <p>
+            The full pipeline worked: drop an item in, the camera recognizes it, and it
+            appears on the cloud dashboard within moments.
+          </p>
+          <p>
+            Getting there took a lot of fixing. The first problem was recognition
+            accuracy. The HuskyLens confused items that looked alike, like two dark water
+            bottles or two plain hoodies. I got better results by training each item from
+            several angles and distances, and by focusing on items with distinct shapes
+            and colors.
+          </p>
+          <p>
+            Lighting was the second problem. Items the camera recognized easily on my
+            desk were missed under the dimmer light where the box would actually sit.
+            Fixing the camera's position and training it in the same lighting it would
+            work in made detection much more consistent.
+          </p>
+          <p>
+            The third problem was duplicate logging. My first version of the firmware
+            logged an item on every frame the camera saw it, so one water bottle showed
+            up dozens of times on the dashboard. I fixed it by recording an event only
+            when the detected object changed. Connecting to the cloud was also harder
+            than expected, because the board dropped its Wi-Fi connection at times and
+            missed updates. Adding reconnect logic to the firmware solved most of that.
+          </p>
+
+          <span class="ref">04 · Skills</span>
+          <h2>ECE skills I gained</h2>
+          <ul>
+            <li><strong>Embedded programming:</strong> writing Arduino firmware in C++ that
+              reads a sensor, processes its data, and reacts in real time.</li>
+            <li><strong>Serial communication:</strong> connecting two devices over a serial
+              link and decoding what they send each other.</li>
+            <li><strong>Edge AI:</strong> training and testing an object-recognition model
+              that runs on the device itself, and learning its limits.</li>
+            <li><strong>IoT systems:</strong> sending data from hardware to a cloud
+              service and showing it on a dashboard people can use.</li>
+          </ul>
+
+          <span class="ref">05 · Reflection</span>
+          <h2>Final thoughts</h2>
+          <p>
+            ReFound showed me that most of the work in an embedded system is getting
+            the parts to cooperate: the camera, the microcontroller, and the cloud each
+            worked fine alone, and nearly all the debugging happened where they met.
+            That is exactly the hardware/software boundary I want to work on, and it
+            strengthened my interest in the Computing Hardware &amp; Emerging
+            Architectures thread. If I keep going, I'd add a way for students to claim
+            an item from the dashboard and try a more capable vision model so it can
+            recognize more kinds of objects.
           </p>
           <hr class="wire">
-          <p>In the meantime, see my <a href="projects.html">other projects</a>.</p>
+          <p>See my <a href="projects.html">other projects</a>.</p>
         </div>
       </section>
 

@@ -81,19 +81,6 @@ window.PROJECTS = [
     linkLabel: "Hackster write-up",
   },
   {
-    id: "refound",
-    title: "ReFound",
-    year: "2023",
-    summary:
-      "A smart lost-and-found for schools that uses a HuskyLens AI camera and Arduino IoT Cloud to log found items so students can get them back.",
-    tags: ["Arduino IoT Cloud", "HuskyLens", "DFRobot"],
-    award: "Safety & Security award",
-    image: HACKSTER_IMG("1602003/_FVjPeyxncP.blob"),
-    alt: "ReFound lost-and-found device",
-    link: "https://www.hackster.io/Raunak-Singh-Inventor/refound-16115b",
-    linkLabel: "Hackster write-up",
-  },
-  {
     id: "monsand",
     title: "MonSand",
     year: "2022",
